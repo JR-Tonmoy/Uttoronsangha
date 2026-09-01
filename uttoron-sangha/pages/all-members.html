@@ -1,0 +1,1670 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>উত্তরণ সংঘের সকল সদস্য</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <style>
+      /* Keep consistent with existing site style */
+      .member-directory-section {
+        background: #fffaf5;
+      }
+      .page-back {
+        margin-bottom: 22px;
+      }
+      .page-back a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: #fff;
+        border: 1px solid #e9d7ba;
+        color: #6f2d1d;
+        font-weight: 700;
+        box-shadow: 0 8px 18px rgba(62, 28, 12, 0.06);
+      }
+      .member-directory-toolbar {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        justify-content: space-between;
+        margin: 24px 0 20px;
+        flex-wrap: wrap;
+      }
+      .member-search-wrap {
+        flex: 1 1 280px;
+        max-width: 420px;
+      }
+      .member-search-input,
+      .member-filter-select {
+        width: 100%;
+        border: 1px solid #e8d5b6;
+        background: #fff;
+        padding: 12px 14px;
+        border-radius: 10px;
+        font: inherit;
+        color: #2d1a16;
+      }
+      .member-search-input:focus,
+      .member-filter-select:focus {
+        outline: none;
+        border-color: #9a2920;
+        box-shadow: 0 0 0 4px rgba(154, 41, 32, 0.08);
+      }
+      .member-summary-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+      .summary-card {
+        background: linear-gradient(135deg, #fff, #fff4e8);
+        border: 1px solid #eed8b1;
+        border-radius: 14px;
+        padding: 22px 18px;
+        box-shadow: 0 12px 24px rgba(83, 42, 18, 0.05);
+      }
+      .summary-card span {
+        display: block;
+        font-size: 12px;
+        color: #7a6056;
+        margin-bottom: 8px;
+      }
+      .summary-card strong {
+        display: block;
+        font-size: clamp(22px, 2vw, 30px);
+        color: #2e1a17;
+      }
+      .member-table-wrap {
+        overflow-x: auto;
+        background: #fff;
+        border: 1px solid #eedec8;
+        border-radius: 16px;
+        box-shadow: 0 16px 28px rgba(60, 28, 12, 0.05);
+      }
+      table.member-table {
+        width: 100%;
+        min-width: 980px;
+        border-collapse: collapse;
+      }
+      .member-table th,
+      .member-table td {
+        padding: 14px 12px;
+        border-bottom: 1px solid #f1e3d1;
+        text-align: left;
+        vertical-align: middle;
+        font-size: 13px;
+      }
+      .member-table th {
+        background: #faf0e2;
+        color: #6c3126;
+        font-weight: 800;
+      }
+      .member-table tbody tr:hover {
+        background: #fffaf4;
+      }
+      .member-name {
+        font-weight: 700;
+        color: #361d18;
+      }
+      .member-position {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: #f8eddf;
+        color: #7f421b;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .status-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        border: 1px solid transparent;
+      }
+      .status-complete {
+        background: #eafaf0;
+        color: #186a3d;
+        border-color: #bfe7ca;
+      }
+      .status-partial {
+        background: #fff5df;
+        color: #8b5d0b;
+        border-color: #f3d58b;
+      }
+      .status-due {
+        background: #fdeceb;
+        color: #9f1f1f;
+        border-color: #f1c0bd;
+      }
+      .status-extra {
+        background: #edf4ff;
+        color: #2d5db4;
+        border-color: #cfe1ff;
+      }
+      .member-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 12px;
+        border-radius: 999px;
+        border: 1px solid #e4c692;
+        background: #fff;
+        color: #6d2b1e;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .empty-state {
+        display: none;
+        background: #fff;
+        border: 1px solid #eedec8;
+        border-radius: 12px;
+        padding: 25px;
+        color: #684a41;
+        text-align: center;
+      }
+      .empty-state.show {
+        display: block;
+      }
+      .member-modal {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(20, 10, 9, 0.62);
+        z-index: 9999;
+        padding: 20px;
+      }
+      .member-modal.open {
+        display: flex;
+      }
+      .member-modal-card {
+        width: min(760px, 100%);
+        max-height: 90vh;
+        overflow: auto;
+        border-radius: 18px;
+        background: #fff;
+        border: 1px solid #ebdcc5;
+        box-shadow: 0 24px 60px rgba(27, 13, 11, 0.24);
+      }
+      .member-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 18px 20px;
+        border-bottom: 1px solid #f1e1ce;
+      }
+      .member-modal-header h3 {
+        font-size: 24px;
+        color: #2b1a17;
+      }
+      .member-modal-close {
+        width: 36px;
+        height: 36px;
+        border: 0;
+        border-radius: 50%;
+        background: #f5eadd;
+        color: #5f2f25;
+        font-size: 22px;
+        cursor: pointer;
+      }
+      .member-modal-body {
+        padding: 18px 20px 22px;
+      }
+      .member-modal-top {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 18px;
+      }
+      .member-modal-top img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 1px solid #ebdcc5;
+        background: #f5ead5;
+      }
+      .member-modal-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .detail-item {
+        background: #fffaf3;
+        border: 1px solid #f1e1c9;
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+      .detail-item small {
+        display: block;
+        font-size: 11px;
+        color: #7a6058;
+        margin-bottom: 5px;
+      }
+      .detail-item strong {
+        font-size: 13px;
+        color: #251916;
+      }
+      @media (max-width: 950px) {
+        .member-summary-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 620px) {
+        .member-summary-grid,
+        .member-modal-grid,
+        .member-modal-top {
+          grid-template-columns: 1fr;
+        }
+        .member-directory-toolbar {
+          flex-direction: column;
+          align-items: stretch;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="../index.html"
+          ><img src="../images/logo.jpg" alt="উত্তরণ সংঘ" /><span
+            ><b>উত্তরণ সংঘ</b><small>শারদীয় দুর্গোৎসব • ২০২৬</small></span
+          ></a
+        ><button class="menu-toggle">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav">
+          <a href="../index.html">হোম</a>
+          <a href="about.html">আমাদের কথা</a>
+          <a href="puja.html">পূজা</a>
+          <a href="members.html">সদস্য</a>
+          <a href="gallery.html">গ্যালারি</a>
+          <a href="contact.html">যোগাযোগ</a>
+          <a class="nav-login" href="../auth/login.html">লগইন</a>
+          <a class="nav-join" href="../auth/register.html">যুক্ত হোন</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="page-back">
+            <a href="members.html">← সদস্য ও পরিচালনা কমিটি</a>
+          </div>
+          <div class="section-kicker light">উত্তরণ সংঘ • ২০১৫ থেকে</div>
+          <h1>উত্তরণ সংঘের সকল সদস্য</h1>
+          <p>দুর্গাপূজা উদযাপন কমিটি ২০২৬</p>
+        </div>
+      </section>
+
+      <section class="section member-directory-section">
+        <div class="container">
+          <div class="member-summary-grid" id="summaryGrid"></div>
+
+          <div class="member-directory-toolbar">
+            <div class="member-search-wrap">
+              <input
+                id="memberSearch"
+                class="member-search-input"
+                type="search"
+                placeholder="সদস্যের নাম দিয়ে খুঁজুন..."
+                aria-label="সদস্যের নাম দিয়ে খুঁজুন"
+              />
+            </div>
+
+            <div class="member-search-wrap">
+              <select
+                id="positionFilter"
+                class="member-filter-select"
+                aria-label="পদবি অনুযায়ী দেখুন"
+              >
+                <option value="সব সদস্য">সব সদস্য</option>
+                <option value="সভাপতি">সভাপতি</option>
+                <option value="সহ-সভাপতি">সহ-সভাপতি</option>
+                <option value="সাধারণ সম্পাদক">সাধারণ সম্পাদক</option>
+                <option value="কোষাধ্যক্ষ">কোষাধ্যক্ষ</option>
+                <option value="সাংগঠনিক সম্পাদক">সাংগঠনিক সম্পাদক</option>
+                <option value="সদস্য">সদস্য</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="member-table-wrap">
+            <table class="member-table">
+              <thead>
+                <tr>
+                  <th>ক্রমিক</th>
+                  <th>নাম</th>
+                  <th>পদবি</th>
+                  <th>নির্ধারিত চাঁদা</th>
+                  <th>প্রদান করা চাঁদা</th>
+                  <th>বকেয়া</th>
+                  <th>Payment Status</th>
+                  <th>বিস্তারিত</th>
+                </tr>
+              </thead>
+              <tbody id="memberTableBody"></tbody>
+            </table>
+          </div>
+
+          <div id="emptyState" class="empty-state">
+            কোনো সদস্য খুঁজে পাওয়া যায়নি।
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <h4>উত্তরণ সংঘ</h4>
+          <p>শারদীয় দুর্গোৎসব ২০২৬</p>
+          <p>ভূঞাগাঁতী, সলঙ্গা, সিরাজগঞ্জ</p>
+          <p>লোকনাথ ব্রহ্মচারী মন্দির এলাকা</p>
+        </div>
+
+        <div>
+          <h4>দ্রুত লিংক</h4>
+          <a href="../index.html">হোম</a>
+          <a href="about.html">আমাদের কথা</a>
+          <a href="puja.html">পূজা</a>
+          <a href="members.html">সদস্য</a>
+          <a href="gallery.html">গ্যালারি</a>
+          <a href="contact.html">যোগাযোগ</a>
+          <a href="../auth/login.html">লগইন</a>
+        </div>
+
+        <div>
+          <h4>ঠিকানা</h4>
+          <p>ভূঞাগাঁতী, সলঙ্গা, সিরাজগঞ্জ</p>
+          <p>লোকনাথ ব্রহ্মচারী মন্দির এলাকা</p>
+        </div>
+
+        <div>
+          <h4>যোগাযোগ</h4>
+          <p>
+            Email:
+            <a href="mailto:tonmoysarker7676@gmail.com"
+              >tonmoysarker7676@gmail.com</a
+            >
+          </p>
+          <p>Phone: <a href="tel:01749240754">01749240754</a></p>
+          <p>
+            Facebook:
+            <a
+              href="https://www.facebook.com/profile.php?id=100067456885541"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Open Page</a
+            >
+          </p>
+          <p>
+            YouTube:
+            <a
+              href="https://www.youtube.com/@uttronsongho6010"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Watch Channel</a
+            >
+          </p>
+        </div>
+      </div>
+
+      <div class="copyright">
+        © ২০২৬ উত্তরণ সংঘ
+        <span>শারদীয় দুর্গোৎসব ২০২৬</span>
+      </div>
+    </footer>
+
+    <button class="back-top" id="backTop">↑</button>
+
+    <div class="member-modal" id="memberModal" aria-hidden="true">
+      <div
+        class="member-modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="memberModalTitle"
+      >
+        <div class="member-modal-header">
+          <h3 id="memberModalTitle">সদস্যের বিস্তারিত</h3>
+          <button
+            type="button"
+            class="member-modal-close"
+            id="closeModal"
+            aria-label="বন্ধ করুন"
+          >
+            ×
+          </button>
+        </div>
+        <div class="member-modal-body" id="memberModalBody"></div>
+      </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+      const members = [
+        {
+          id: 1,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 2,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 3,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 4,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 5,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 6,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 7,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 8,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 9,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 10,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 11,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 12,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 13,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 14,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 15,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 16,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 17,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 18,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 19,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 20,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 21,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 22,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 23,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 24,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 25,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 26,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 27,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 28,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 29,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 30,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 31,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 32,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 33,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 34,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 35,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা مجھے",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 36,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 37,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 38,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 39,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 40,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 41,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 42,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 43,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 44,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 45,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 46,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়েছে",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 47,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 48,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 49,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 50,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 51,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 52,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 53,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 54,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 55,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 56,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 57,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 58,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 59,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+        {
+          id: 60,
+          name: "নাম যাচাই প্রয়োজন",
+          position: "সদস্য",
+          requiredChanda: null,
+          paidChanda: null,
+          dueChanda: null,
+          paymentMethod: "",
+          transactionId: "",
+          photo: "",
+          age: "তথ্য যোগ করা হয়নি",
+          profession: "তথ্য যোগ করা হয়নি",
+          phone: "তথ্য যোগ করা হয়নি",
+          email: "তথ্য যোগ করা হয়নি",
+          address: "তথ্য যোগ করা হয়নি",
+          paymentStatus: "তথ্য যোগ করা হয়নি",
+        },
+      ];
+
+      const memberSearch = document.getElementById("memberSearch");
+      const positionFilter = document.getElementById("positionFilter");
+      const memberTableBody = document.getElementById("memberTableBody");
+      const emptyState = document.getElementById("emptyState");
+      const summaryGrid = document.getElementById("summaryGrid");
+      const memberModal = document.getElementById("memberModal");
+      const memberModalBody = document.getElementById("memberModalBody");
+      const closeModal = document.getElementById("closeModal");
+
+      function formatMoney(value) {
+        if (value === null || value === undefined || value === "") return "—";
+        return `৳${Number(value).toLocaleString("en-BD")}`;
+      }
+
+      function getDue(member) {
+        if (member.requiredChanda === null || member.paidChanda === null)
+          return "—";
+        return Number(member.requiredChanda) - Number(member.paidChanda);
+      }
+
+      function getPaymentStatus(member) {
+        const required = member.requiredChanda;
+        const paid = member.paidChanda;
+
+        if (required === null || paid === null) {
+          return { label: "তথ্য যোগ করা হয়নি", className: "status-partial" };
+        }
+
+        const requiredNum = Number(required);
+        const paidNum = Number(paid);
+
+        if (paidNum > requiredNum) {
+          return { label: "অতিরিক্ত প্রদান", className: "status-extra" };
+        }
+        if (paidNum === requiredNum) {
+          return { label: "সম্পূর্ণ প্রদান", className: "status-complete" };
+        }
+        if (paidNum > 0) {
+          return { label: "আংশিক প্রদান", className: "status-partial" };
+        }
+        return { label: "বকেয়া", className: "status-due" };
+      }
+
+      function renderSummary(filteredMembers) {
+        const totalMembers = filteredMembers.length;
+        const totalRequired = filteredMembers.reduce((sum, member) => {
+          if (member.requiredChanda === null || member.requiredChanda === "")
+            return sum;
+          return sum + Number(member.requiredChanda);
+        }, 0);
+        const totalPaid = filteredMembers.reduce((sum, member) => {
+          if (member.paidChanda === null || member.paidChanda === "")
+            return sum;
+          return sum + Number(member.paidChanda);
+        }, 0);
+        const totalDue = filteredMembers.reduce((sum, member) => {
+          const due = getDue(member);
+          if (due === "—") return sum;
+          return sum + Number(due);
+        }, 0);
+
+        const summary = [
+          { label: "মোট সদস্য", value: `${totalMembers} জন` },
+          { label: "মোট নির্ধারিত চাঁদা", value: formatMoney(totalRequired) },
+          { label: "মোট প্রদান করা চাঁদা", value: formatMoney(totalPaid) },
+          { label: "মোট বকেয়া", value: formatMoney(totalDue) },
+        ];
+
+        summaryGrid.innerHTML = summary
+          .map(
+            (item) => `
+          <div class="summary-card">
+            <span>${item.label}</span>
+            <strong>${item.value}</strong>
+          </div>
+        `,
+          )
+          .join("");
+      }
+
+      function renderRows(filteredMembers) {
+        if (!filteredMembers.length) {
+          memberTableBody.innerHTML = "";
+          emptyState.classList.add("show");
+          renderSummary([]);
+          return;
+        }
+
+        emptyState.classList.remove("show");
+
+        memberTableBody.innerHTML = filteredMembers
+          .map((member) => {
+            const dueValue = getDue(member);
+            const status = getPaymentStatus(member);
+            return `
+            <tr>
+              <td>${member.id}</td>
+              <td class="member-name">${member.name}</td>
+              <td><span class="member-position">${member.position}</span></td>
+              <td>${formatMoney(member.requiredChanda)}</td>
+              <td>${formatMoney(member.paidChanda)}</td>
+              <td>${dueValue === "—" ? "—" : formatMoney(dueValue)}</td>
+              <td><span class="status-badge ${status.className}">${status.label}</span></td>
+              <td><button type="button" class="member-action" data-id="${member.id}">বিস্তারিত দেখুন</button></td>
+            </tr>
+          `;
+          })
+          .join("");
+
+        renderSummary(filteredMembers);
+      }
+
+      function filterMembers() {
+        const keyword = memberSearch.value.trim().toLowerCase();
+        const selectedPosition = positionFilter.value;
+
+        const filtered = members.filter((member) => {
+          const matchesText =
+            member.name.toLowerCase().includes(keyword) ||
+            String(member.id).includes(keyword);
+          const matchesPosition =
+            selectedPosition === "সব সদস্য" ||
+            member.position === selectedPosition;
+          return matchesText && matchesPosition;
+        });
+
+        renderRows(filtered);
+      }
+
+      memberSearch.addEventListener("input", filterMembers);
+      positionFilter.addEventListener("change", filterMembers);
+
+      memberTableBody.addEventListener("click", (event) => {
+        const button = event.target.closest(".member-action");
+        if (!button) return;
+
+        const member = members.find(
+          (item) => item.id === Number(button.dataset.id),
+        );
+        if (!member) return;
+
+        const dueValue = getDue(member);
+        const status = getPaymentStatus(member);
+
+        memberModalBody.innerHTML = `
+          <div class="member-modal-top">
+            <img src="${member.photo || "../images/logo.jpg"}" alt="${member.name}" />
+            <div class="member-modal-grid">
+              <div class="detail-item"><small>নাম</small><strong>${member.name}</strong></div>
+              <div class="detail-item"><small>বয়স</small><strong>${member.age || "তথ্য যোগ করা হয়নি"}</strong></div>
+              <div class="detail-item"><small>পেশা</small><strong>${member.profession || "তথ্য যোগ করা হয়নি"}</strong></div>
+              <div class="detail-item"><small>মোবাইল</small><strong>${member.phone || "তথ্য যোগ করা হয়নি"}</strong></div>
+              <div class="detail-item"><small>ইমেইল</small><strong>${member.email || "তথ্য যোগ করা হয়নি"}</strong></div>
+              <div class="detail-item"><small>ঠিকানা</small><strong>${member.address || "তথ্য যোগ করা হয়নি"}</strong></div>
+              <div class="detail-item"><small>পদবি</small><strong>${member.position}</strong></div>
+              <div class="detail-item"><small>নির্ধারিত চাঁদা</small><strong>${formatMoney(member.requiredChanda)}</strong></div>
+              <div class="detail-item"><small>প্রদান করা চাঁদা</small><strong>${formatMoney(member.paidChanda)}</strong></div>
+              <div class="detail-item"><small>বকেয়া</small><strong>${dueValue === "—" ? "—" : formatMoney(dueValue)}</strong></div>
+              <div class="detail-item"><small>Payment Method</small><strong>${member.paymentMethod || "তথ্য যোগ করা হয়নি"}</strong></div>
+              <div class="detail-item"><small>Transaction ID</small><strong>${member.transactionId || "তথ্য যোগ করা হয়নি"}</strong></div>
+              <div class="detail-item" style="grid-column: 1 / -1;"><small>Payment Status</small><strong class="status-badge ${status.className}">${status.label}</strong></div>
+            </div>
+          </div>
+        `;
+
+        memberModal.classList.add("open");
+        memberModal.setAttribute("aria-hidden", "false");
+      });
+
+      closeModal.addEventListener("click", () => {
+        memberModal.classList.remove("open");
+        memberModal.setAttribute("aria-hidden", "true");
+      });
+
+      memberModal.addEventListener("click", (event) => {
+        if (event.target === memberModal) {
+          memberModal.classList.remove("open");
+          memberModal.setAttribute("aria-hidden", "true");
+        }
+      });
+
+      renderRows(members);
+    </script>
+  </body>
+</html>
